@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; line-height: 1.5; }
+header, footer, main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+footer { font-size: .85rem; opacity: .7; }
+.brand { font-weight: 700; text-decoration: none; color: inherit; }
+.hero { text-align: center; padding: 3rem 0; }
+form { display: flex; gap: .5rem; justify-content: center; }
+input { padding: .6rem .8rem; font-size: 1rem; min-width: 14rem; }
+button { padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+.msg { color: #b3261e; }
+.langs a { margin: 0 .3rem; }
+.profile { text-align: center; }
+.avatar { border-radius: 50%; object-fit: cover; }
+.stats { list-style: none; display: flex; gap: 1.5rem; justify-content: center; padding: 0; }
+.provenance { font-size: .8rem; opacity: .7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+figure { margin: 0; font-size: .85rem; }
+figcaption a { margin-right: .5rem; }

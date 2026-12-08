@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.title }}{% endblock %}</title>
+  <meta name="description" content="{% block desc %}{{ t.sub }}{% endblock %}">
+  <meta property="og:site_name" content="InstaStoriesViewer">
+  <meta property="og:locale" content="{{ lang }}">
+  <meta property="og:type" content="{% block ogtype %}website{% endblock %}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.desc() }}">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"InstaStoriesViewer","url":"{{ base_url }}/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"InstaStoriesViewer","url":"{{ base_url }}/"}</script>
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><a class="brand" href="/">InstaStoriesViewer</a></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Not affiliated with Instagram or Meta. Media belongs to its owners.</footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
