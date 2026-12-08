@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block head %}
+  <link rel="canonical" href="{{ base_url }}/{{ '' if lang == 'en' else lang + '/' }}">
+  {% for l in langs %}<link rel="alternate" hreflang="{{ l }}" href="{{ base_url }}/{{ '' if l == 'en' else l + '/' }}">{% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ base_url }}/">
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ t.title }}</h1>
+  <p>{{ t.sub }}</p>
+  <form id="search" action="/" method="get">
+    <input id="q" name="q" type="text" placeholder="{{ t.placeholder }}" autocomplete="off" autocapitalize="none" required>
+    <button type="submit">{{ t.button }}</button>
+  </form>
+  <p id="msg" class="msg" role="alert" hidden></p>
+  <nav class="langs">{% for l in langs %}<a href="/{{ '' if l == 'en' else l + '/' }}">{{ l }}</a>{% endfor %}</nav>
+</section>
+{% endblock %}

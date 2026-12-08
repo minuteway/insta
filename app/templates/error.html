@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ error.message }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% if username %}@{{ username }}{% else %}Error{% endif %}</h1>
+  <p class="msg" role="alert" data-code="{{ error.code }}">{{ error.message }}</p>
+  <p><a href="/">Back to search</a></p>
+</section>
+{% endblock %}

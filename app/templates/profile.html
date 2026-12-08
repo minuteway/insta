@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}@{{ profile.username }} - Instagram profile{% endblock %}
+{% block desc %}{{ profile.biography or ('Instagram profile of ' ~ profile.username) }}{% endblock %}
+{% block ogtype %}profile{% endblock %}
+{% block head %}
+  <link rel="canonical" href="{{ base_url }}/{{ profile.username }}/">
+  {% if profile.verification_status != 'verified' %}<meta name="robots" content="noindex">{% endif %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "alternateName": profile.username, "name": profile.name or profile.username, "url": profile.profile_url}} | tojson }}</script>
+{% endblock %}
+{% block content %}
+<section class="profile">
+  {% if profile.profile_picture_url %}<img class="avatar" src="{{ profile.profile_picture_url }}" alt="" referrerpolicy="no-referrer" width="96" height="96">{% endif %}
+  <h1>@{{ profile.username }}</h1>
+  {% if profile.name %}<h2>{{ profile.name }}</h2>{% endif %}
+  {% if profile.biography %}<p class="bio">{{ profile.biography }}</p>{% endif %}
+  {% if profile.website %}<p><a href="{{ profile.website }}" rel="nofollow noopener">{{ profile.website }}</a></p>{% endif %}
+  <ul class="stats">
+    {% if profile.media_count is not none %}<li><b>{{ profile.media_count }}</b> posts</li>{% endif %}
+    {% if profile.followers_count is not none %}<li><b>{{ profile.followers_count }}</b> followers</li>{% endif %}
+    {% if profile.follows_count is not none %}<li><b>{{ profile.follows_count }}</b> following</li>{% endif %}
+  </ul>
+  <p class="provenance">
+    Source: {{ profile.source_label }} &middot; retrieved {{ profile.retrieved_at }} &middot;
+    {{ profile.verification_status }}
+    {% if profile.profile_url %}&middot; <a href="{{ profile.profile_url }}" rel="nofollow noopener">instagram.com</a>{% endif %}
+  </p>
+</section>
+{% if profile.media %}
+<section class="grid">
+  {% for m in profile.media %}
+  <figure>
+    {% set thumb = m.thumbnail_url or m.media_url %}
+    {% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+    <figcaption>
+      {% if m.caption %}<span>{{ m.caption[:120] }}</span>{% endif %}
+      {% if m.permalink %}<a href="{{ m.permalink }}" rel="nofollow noopener">Open</a>{% endif %}
+      {% if m.media_url %}<a href="/api/download?u={{ quote(m.media_url, safe='') }}&name={{ profile.username }}-{{ m.id }}">Download</a>{% endif %}
+    </figcaption>
+  </figure>
+  {% endfor %}
+</section>
+{% else %}
+<p class="msg">No recent media is available from this source. Stories and highlights are not exposed by Instagram's APIs.</p>
+{% endif %}
+{% endblock %}
